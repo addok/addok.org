@@ -1,0 +1,92 @@
+/* The code blocks use these variables of Starlight. */
+:root {
+  --sl-color-gray-5: #314b3d;
+  --sl-color-gray-6: #10271f;
+  --sl-color-black: #1a382b;
+}
+.blog {
+  max-width: 760px;
+  padding: 100px 0;
+}
+.blog h1 {
+  font-size: clamp(38px, 5vw, 58px);
+  margin-top: 14px;
+}
+.post-list {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+}
+.post-list li {
+  border-top: 1px solid var(--border);
+  padding: 26px 0;
+}
+.post-list h2 {
+  font-size: 27px;
+  letter-spacing: -0.04em;
+  margin: 6px 0 10px;
+}
+.post-list h2 a:hover {
+  color: #438332;
+}
+.post-meta {
+  font-size: 13px;
+  color: #6c7f74;
+}
+.post-draft {
+  color: #8a5a00;
+  font-weight: 700;
+}
+.post-content {
+  margin-top: 36px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.post-content p,
+.post-content ul,
+.post-content ol,
+.post-content .expressive-code {
+  margin: 0 0 22px;
+}
+.post-content p,
+.post-content li {
+  color: #3a4f46;
+}
+.post-content h2 {
+  font-size: 30px;
+  letter-spacing: -0.058em;
+  margin: 44px 0 16px;
+}
+.post-content h3 {
+  font-size: 22px;
+  margin: 34px 0 12px;
+}
+.post-content a {
+  color: #326344;
+  text-decoration: underline;
+}
+.post-content img {
+  max-width: 100%;
+}
+.post-content :not(pre) > code {
+  font:
+    0.88em ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  background: #ecf2ed;
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+
+@media (max-width: 1050px) {
+  .blog {
+    padding: 76px 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .blog {
+    padding: 60px 0;
+  }
+}

@@ -1,0 +1,28 @@
+/* The colours of the site, for the documentation. */
+:root {
+  --sl-color-accent-low: #1c4839;
+  --sl-color-accent: #629c43;
+  --sl-color-accent-high: #c8f76d;
+  --sl-color-gray-1: #e9f1eb;
+  --sl-color-gray-2: #c0cfc5;
+  --sl-color-gray-3: #8ba395;
+  --sl-color-gray-4: #4d6659;
+  --sl-color-gray-5: #2a4237;
+  --sl-color-gray-6: #172e26;
+  --sl-color-black: #0f221c;
+}
+
+:root[data-theme='light'] {
+  --sl-color-white: #172e28;
+  --sl-color-black: #ffffff;
+  --sl-color-accent-low: #dcebd6;
+  --sl-color-accent: #35703c;
+  --sl-color-accent-high: #1c4839;
+  --sl-color-gray-1: #172e28;
+  --sl-color-gray-2: #2f463d;
+  --sl-color-gray-3: #607169;
+  --sl-color-gray-4: #8a9b92;
+  --sl-color-gray-5: #c5d2c9;
+  --sl-color-gray-6: #e8efe9;
+  --sl-color-gray-7: #f4f8f5;
+}

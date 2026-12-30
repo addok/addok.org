@@ -1,0 +1,9 @@
+---
+import { getListPaths } from '../../../blog'
+import BlogList from '../../../components/BlogList.astro'
+import t from '../../../i18n/fr'
+
+export const getStaticPaths = () => getListPaths('fr')
+---
+
+<BlogList t={t} />

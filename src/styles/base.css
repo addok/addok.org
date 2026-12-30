@@ -1,0 +1,99 @@
+/* In a layer: the styles of the pages win, in whatever order the browser gets them. */
+@layer base {
+  :root {
+    --ink: #172e28;
+    --green: #1c4839;
+    --dark: #102a23;
+    --lime: #c8f76d;
+    --muted: #607169;
+    --border: #dfe7df;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+  }
+  body {
+    margin: 0;
+    font-family:
+      Inter,
+      ui-sans-serif,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: white;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  input,
+  a {
+    font: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid #73a72b;
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+  }
+  p {
+    color: var(--muted);
+  }
+  .shell {
+    width: min(1200px, calc(100% - 88px));
+    margin: auto;
+  }
+  .overline {
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    font-weight: 760;
+    color: #486457;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  @media (max-width: 1050px) {
+    .shell {
+      width: calc(100% - 56px);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .shell {
+      width: calc(100% - 38px);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .shell {
+      width: calc(100% - 30px);
+    }
+  }
+}

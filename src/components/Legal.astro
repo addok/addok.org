@@ -1,0 +1,28 @@
+---
+import type { Strings } from '../i18n/en'
+import Layout from '../layouts/Layout.astro'
+import '../styles/blog.css'
+
+interface Props {
+  t: Strings
+}
+
+const { t } = Astro.props
+const { title, description, sections } = t.legal
+---
+
+<Layout t={t} title={`${title} — Addok`} description={description} translation={`${t.otherLanguage.base}legal/`}>
+  <article class="shell blog">
+    <h1>{title}</h1>
+    <div class="post-content">
+      {
+        sections.map(section => (
+          <Fragment>
+            <h2>{section.title}</h2>
+            <p set:html={section.lines.join('<br>')} />
+          </Fragment>
+        ))
+      }
+    </div>
+  </article>
+</Layout>

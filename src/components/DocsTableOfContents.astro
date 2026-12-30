@@ -1,0 +1,22 @@
+---
+import Default from '@astrojs/starlight/components/TableOfContents.astro'
+---
+
+<Default />
+
+<script>
+  // Keeps the current entry in sight: the list of some pages is longer than the screen.
+  const panel = document.querySelector('.right-sidebar')
+  const list = panel?.querySelector('starlight-toc')
+
+  if (panel && list) {
+    new MutationObserver(() => {
+      const entry = list.querySelector('a[aria-current="true"]')?.getBoundingClientRect()
+      const { top, bottom, height } = panel.getBoundingClientRect()
+
+      if (entry && (entry.top < top || entry.bottom > bottom)) {
+        panel.scrollBy({ top: entry.top - top - height / 2 })
+      }
+    }).observe(list, { subtree: true, attributeFilter: ['aria-current'] })
+  }
+</script>

@@ -1,0 +1,112 @@
+---
+import { stable } from '../../versions.json'
+import { getPosts } from '../blog'
+import Brand from '../components/Brand.astro'
+import type { Strings } from '../i18n/en'
+import '../styles/base.css'
+import '../styles/layout.css'
+
+interface Props {
+  t: Strings
+  title: string
+  description: string
+  /** The same page in the other language, when there is one. */
+  translation?: string
+}
+
+const { t, title, description, translation } = Astro.props
+const { otherLanguage } = t
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const alternates = translation ? [
+  { lang: t.lang, href: canonical },
+  { lang: otherLanguage.lang, href: new URL(translation, Astro.site) }
+] : []
+// The menu shows the blog from its first published article.
+const hasPosts = (await getPosts(t.lang)).length > 0
+---
+
+<!doctype html>
+<html lang={t.lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map(({ lang, href }) => <link rel="alternate" hreflang={lang} href={href} />)}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Addok" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(`/share-${t.lang}.png`, Astro.site)} />
+    <meta property="og:image:alt" content={t.image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <div class="announcement">
+      <div class="shell announce-inner">
+        <span><span class="release-label">{t.header.newRelease}</span>{' '}{t.header.announcement}</span>
+        <a href={`${t.base}#release`}>{t.header.announcementLink}</a>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="shell nav-inner">
+        <Brand href={t.base} label={t.header.home} />
+        <button id="menuToggle" aria-expanded="false" aria-label={t.header.openMenu} class="menu-toggle">☰</button>
+        <nav id="nav" aria-label={t.header.mainNavigation}>
+          <a href={`${t.base}#engine`}>{t.header.engine}</a>
+          <a href={`${t.base}#release`}>{t.header.release}</a>
+          <a href={`${t.base}#benchmarks`}>{t.header.benchmarks}</a>
+          {hasPosts && <a href={`${t.base}blog/`}>{t.header.blog}</a>}
+          <a href={`${t.base}#support`}>{t.header.support}</a>
+          <a href={`${t.base}docs/`}>{t.header.docs}</a>
+          <a class="lang-link" href={translation ?? otherLanguage.base} hreflang={otherLanguage.lang} title={otherLanguage.title}>
+            {otherLanguage.label}
+          </a>
+        </nav>
+        <a class="github-link" href="https://github.com/addok/addok">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.67-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.04 1.8 2.73 1.28.1-.73.39-1.23.71-1.51-2.5-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.7 10.7 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.08c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75Z" /></svg>
+          GitHub
+        </a>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <div class="shell footer-main">
+        <div>
+          <Brand href={t.base} label={t.header.home} class="footer-brand" />
+          <p>{t.footer.tagline}</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/addok/addok">GitHub</a>
+          <a href={`${t.base}docs/`}>{t.footer.documentation}</a>
+          <a href="https://forum.geocommuns.fr/c/adresses/addok-le-geocodeur/17">{t.footer.community}</a>
+          <a href="https://github.com/addok/addok/blob/main/LICENSE">{t.footer.license}</a>
+          <a href={`${t.base}legal/`}>{t.footer.legal}</a>
+        </div>
+      </div>
+      <div class="shell footer-bottom">
+        <span>{t.footer.contributors}</span>
+        <span>Addok {stable}</span>
+        <span>{t.footer.builtBy} {t.footer.publisher} <a href="https://livingdata.co/">Living Data</a>.</span>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector('#menuToggle')!
+      const nav = document.querySelector('#nav')!
+      toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('open')
+        toggle.setAttribute('aria-expanded', String(open))
+      })
+      nav.addEventListener('click', () => {
+        nav.classList.remove('open')
+        toggle.setAttribute('aria-expanded', 'false')
+      })
+    </script>
+  </body>
+</html>

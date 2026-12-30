@@ -1,0 +1,63 @@
+---
+// Calls a real instance of addok, whose address is in PUBLIC_DEMO_URL.
+import type { Strings } from '../i18n/en'
+import { stable } from '../../versions.json'
+import '../styles/playground.css'
+
+interface Props {
+  t: Strings['playground']
+}
+
+const { t } = Astro.props
+const title = `${t.title} ${stable}`
+const api = import.meta.env.PUBLIC_DEMO_URL
+if (!api) throw new Error('Set PUBLIC_DEMO_URL, the address of the addok of the playground: see .env.example')
+---
+
+<div class="demo" id="playground" data-api={api} data-texts={JSON.stringify(t.messages)}>
+  <div class="demo-header">
+    <div class="demo-title"><span class="status-dot"></span> {title}</div>
+    <a class="demo-mode" href="https://www.data.gouv.fr/datasets/base-adresse-nationale" target="_blank" rel="noopener">{t.data}</a>
+    <button type="button" class="demo-expand">{t.messages.expand}</button>
+  </div>
+  <div class="demo-body">
+    <form class="search-wrap" role="search">
+      <span class="search-icon" aria-hidden="true"></span>
+      <input
+        type="search"
+        aria-label={t.placeholder}
+        placeholder={t.placeholder}
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="200"
+      />
+    </form>
+    <div class="map">
+      <div class="map-canvas"></div>
+      <div class="map-caption"><span></span><button type="button" hidden>{t.wholeAreaButton}</button></div>
+    </div>
+    <div class="demo-panel">
+      <p class="demo-message" aria-live="polite">{t.messages.start}</p>
+      <ul class="demo-results demo-examples">
+        {t.examples.map(({ title, text, ...example }) => (
+          <li>
+            <button type="button" data-example={JSON.stringify(example)}><strong>{title}</strong><span>{text}</span></button>
+          </li>
+        ))}
+      </ul>
+      <ol class="demo-results"></ol>
+      <pre class="demo-json" tabindex="0" hidden></pre>
+    </div>
+    <div class="demo-request">
+      <a target="_blank" rel="noopener" title={t.open}></a>
+      <span class="demo-time" title={t.time}></span>
+      <button type="button" class="text-button" aria-pressed="false" hidden>JSON</button>
+    </div>
+  </div>
+</div>
+
+<dialog class="demo-dialog" aria-label={title}></dialog>
+
+<script>
+  import '../scripts/playground.js'
+</script>

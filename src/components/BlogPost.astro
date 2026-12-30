@@ -1,0 +1,36 @@
+---
+import { render, type CollectionEntry } from 'astro:content'
+import { formatDate, getPosts } from '../blog'
+import type { Strings } from '../i18n/en'
+import Layout from '../layouts/Layout.astro'
+import '../styles/blog.css'
+
+interface Props {
+  t: Strings
+  post: CollectionEntry<'blog'> & { slug: string }
+}
+
+const { t, post } = Astro.props
+const { title, description, date, author, draft } = post.data
+const { Content } = await render(post)
+const { otherLanguage } = t
+const isTranslated = (await getPosts(otherLanguage.lang)).some(({ slug }) => slug === post.slug)
+---
+
+<Layout
+  t={t}
+  title={`${title} — Addok`}
+  description={description}
+  translation={isTranslated ? `${otherLanguage.base}blog/${post.slug}/` : undefined}
+>
+  <article class="shell blog">
+    <a class="overline" href={`${t.base}blog/`}>← {t.blog.back}</a>
+    <h1>{title}</h1>
+    <p class="post-meta">
+      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, t.lang)}</time>
+      {author && <span> · {author}</span>}
+      {draft && <span class="post-draft"> · {t.blog.draft}</span>}
+    </p>
+    <div class="post-content"><Content /></div>
+  </article>
+</Layout>

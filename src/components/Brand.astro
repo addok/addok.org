@@ -1,0 +1,13 @@
+---
+interface Props {
+  href: string
+  label?: string
+  class?: string
+}
+const { href, label, class: className } = Astro.props
+---
+
+<a href={href} class:list={['brand', className]} aria-label={label}>
+  <span class="brand-mark"><span></span></span>
+  <span>addok<span class="brand-dot">.</span></span>
+</a>

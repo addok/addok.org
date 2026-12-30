@@ -1,0 +1,61 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro'
+---
+
+<Default><slot /></Default>
+
+<script>
+  const diagrams = document.querySelectorAll<HTMLElement>('pre.mermaid')
+
+  if (diagrams.length > 0) {
+    const { default: mermaid } = await import('mermaid')
+    const sources = [...diagrams].map(diagram => diagram.textContent)
+    const root = document.documentElement
+
+    const draw = async () => {
+      const style = getComputedStyle(root)
+      const color = (name: string) => style.getPropertyValue(`--sl-color-${name}`).trim()
+
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        flowchart: { padding: 8, rankSpacing: 30, nodeSpacing: 30, wrappingWidth: 220 },
+        themeVariables: {
+          background: color('black'),
+          primaryColor: color('gray-6'),
+          primaryBorderColor: color('accent'),
+          primaryTextColor: color('gray-1'),
+          lineColor: color('gray-3'),
+          edgeLabelBackground: color('black'),
+          fontFamily: getComputedStyle(document.body).fontFamily,
+          fontSize: '15px'
+        }
+      })
+
+      for (const [i, diagram] of diagrams.entries()) {
+        const { svg } = await mermaid.render(`diagram-${i}`, sources[i])
+        diagram.innerHTML = svg
+      }
+      root.toggleAttribute('data-diagrams', true)
+    }
+
+    await draw()
+    // The colours depend on the theme.
+    new MutationObserver(draw).observe(root, { attributeFilter: ['data-theme'] })
+  }
+</script>
+
+<style is:global>
+  pre.mermaid {
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  pre.mermaid svg {
+    margin-inline: auto;
+  }
+  /* Its source, until it is drawn. */
+  :root:not([data-diagrams]) pre.mermaid {
+    visibility: hidden;
+  }
+</style>

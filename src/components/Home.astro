@@ -1,0 +1,248 @@
+---
+import { Image } from 'astro:assets'
+import ign from '../assets/ign.png'
+import livingData from '../assets/living-data.png'
+import nexsis from '../assets/nexsis.svg'
+import type { Strings } from '../i18n/en'
+import Layout from '../layouts/Layout.astro'
+import { stable } from '../../versions.json'
+import Playground from './Playground.astro'
+import '../styles/home.css'
+
+interface Props {
+  t: Strings
+}
+
+const { t } = Astro.props
+const docs = `${t.base}docs/`
+const [released, ...planned] = t.community.roadmap
+const FORUM = 'https://forum.geocommuns.fr/c/adresses/addok-le-geocodeur/17'
+const users = [
+  {
+    ...t.users.geoplateforme,
+    href: 'https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/',
+    logo: ign,
+    alt: 'IGN'
+  },
+  {
+    ...t.users.nexsis,
+    href: 'https://forum.geocommuns.fr/t/addok-utilisation-daddok-sur-le-projet-nexsis/374',
+    logo: nexsis,
+    alt: ''
+  }
+]
+---
+
+<Layout t={t} title={t.title} description={t.description} translation={t.otherLanguage.base}>
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <div class="overline"><span class="green-dot"></span> {t.hero.overline}</div>
+        <h1 set:html={t.hero.heading} />
+        <p class="hero-description">{t.hero.text}</p>
+        <div class="hero-actions">
+          <a class="button primary" href={`${docs}install/`}>{t.hero.install}</a>
+          <a class="button secondary" href={docs}>{t.hero.documentation}</a>
+        </div>
+        <div class="hero-meta">{t.hero.meta.map(text => <span set:html={text} />)}</div>
+      </div>
+      <Playground t={t.playground} />
+    </div>
+  </section>
+
+  <section class="users">
+    <div class="shell users-inner">
+      <span class="overline">{t.users.title}</span>
+      {
+        users.map(({ name, text, href, logo, alt }) => (
+          <a class="user" href={href}>
+            <Image src={logo} alt={alt} height={40} densities={[1, 2]} />
+            <span><strong>{name}</strong><small>{text}</small></span>
+          </a>
+        ))
+      }
+      <a class="users-link" href={FORUM}>{t.users.link}</a>
+    </div>
+  </section>
+
+  <section id="engine" class="shell section">
+    <div class="section-top">
+      <div>
+        <div class="overline">{t.engine.overline}</div>
+        <h2>{t.engine.heading}</h2>
+      </div>
+      <p>{t.engine.text}</p>
+    </div>
+    <div class="capabilities">
+      <article>
+        <div class="feature-icon text-icon">Aa<span>~</span></div>
+        <h3>{t.engine.search.title}</h3>
+        <p>{t.engine.search.text}</p>
+      </article>
+      <article>
+        <div class="feature-icon pin-icon"><span></span><i></i></div>
+        <h3>{t.engine.geographic.title}</h3>
+        <p>{t.engine.geographic.text}</p>
+      </article>
+      <article>
+        <div class="feature-icon layers-icon"><i></i><i></i><i></i></div>
+        <h3>{t.engine.anywhere.title}</h3>
+        <p>{t.engine.anywhere.text}</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="release" class="release section">
+    <div class="shell">
+      <div class="release-intro">
+        <div>
+          <div class="overline release-overline"><span class="green-dot"></span> {t.release.overline}</div>
+          <h2>{t.release.heading}</h2>
+          <p>{t.release.text}</p>
+        </div>
+        <div class="version-mark" aria-hidden="true"><span>v</span>{stable}<span class="version-period">.</span></div>
+      </div>
+      <div class="release-grid">
+        <article class="release-card release-card-hero">
+          <div class="release-metric">10<span>km</span></div>
+          <h3>{t.release.reverse.title}</h3>
+          <p>{t.release.reverse.text}</p>
+          <div class="range-graphic">
+            <div class="range-line"></div>
+            <i class="range-origin"></i>
+            <b class="range-pin"></b>
+            <span>0 km</span>
+            <span>10 km</span>
+          </div>
+        </article>
+        <article class="release-card">
+          <div class="release-metric">4{' '}<span>{t.release.relevance.letters}</span></div>
+          <h3>{t.release.relevance.title}</h3>
+          <p>{t.release.relevance.text}</p>
+        </article>
+        <article class="release-card">
+          <div class="release-metric">+87<span>%</span></div>
+          <h3>{t.release.performance.title}</h3>
+          <p>{t.release.performance.text}</p>
+          <a href={`${docs}benchmarks/`}>{t.release.performance.link}</a>
+        </article>
+        <article class="release-card">
+          <span class="feature-label">{t.release.operations.label}</span>
+          <h3>{t.release.operations.title}</h3>
+          <p>{t.release.operations.text}</p>
+          <div class="tech-tags">{t.release.operations.tags.map(tag => <span>{tag}</span>)}</div>
+        </article>
+      </div>
+      <div class="release-bottom">
+        <a class="button light" href={`${docs}changelog/`}>{t.release.changelog}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell benchmark" id="benchmarks">
+    <div>
+      <div class="overline">{t.benchmarks.overline}</div>
+      <h2>{t.benchmarks.heading}</h2>
+      <p class="lead">{t.benchmarks.text}</p>
+      <a class="button secondary" href={`${docs}benchmarks/`}>{t.benchmarks.link}</a>
+    </div>
+    <div class="bench-panel">
+      <div class="panel-top">
+        <span class="file-icon">▤</span>
+        <strong>{t.benchmarks.toolkit}</strong>
+        <span class="tag">{t.benchmarks.reproducible}</span>
+      </div>
+      <div class="bench-code">
+        <span class="code-muted">{t.benchmarks.compare}</span><br />
+        <span class="terminal-prompt">$</span>{' '}python benchmarks/bench.py ban report ref my-branch
+      </div>
+      <div class="bench-metrics">
+        {
+          t.benchmarks.metrics.map(({ title, text }) => (
+            <div>
+              <strong>{title}</strong>
+              <p>{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="quickstart section" id="start">
+    <div class="shell start-grid">
+      <div>
+        <div class="overline">{t.start.overline}</div>
+        <h2>{t.start.heading}</h2>
+        <p>{t.start.text}</p>
+        <div class="start-links">
+          <a href={`${docs}install/`}>{t.start.installation}</a>
+          <a href={`${docs}france/`}>{t.start.france}</a>
+        </div>
+      </div>
+      <div class="code-window">
+        <div class="code-header">
+          <div class="window-dots"><i></i><i></i><i></i></div>
+          <span>{t.start.terminal}</span>
+          <button class="copy-btn" id="copyCode" data-copied={t.start.copied} data-failed={t.start.copyFailed}>{t.start.copy}</button>
+        </div>
+        <pre id="installCode"><span class="comment">{t.start.install}</span>{'\n'}pip install addok{'\n\n'}<span class="comment">{t.start.index}</span>{'\n'}addok batch your_addresses.ndjson{'\n'}addok ngrams{'\n\n'}<span class="comment">{t.start.serve}</span>{'\n'}addok serve</pre>
+        <div class="code-footer">{t.start.requires} · <a href={docs}>{t.start.fullDocumentation}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell community" id="support">
+    <div class="community-card">
+      <div>
+        <div class="overline">{t.community.overline}</div>
+        <h2>{t.community.heading}</h2>
+        <p>{t.community.text}</p>
+        <div class="community-actions">
+          <a class="button primary" href="https://github.com/addok/addok">{t.community.contribute}</a>
+          <a class="button secondary" href={FORUM}>{t.community.forum}</a>
+        </div>
+      </div>
+      <div class="roadmap">
+        <div class="roadmap-item">
+          <span class="roadmap-dot current-dot"></span>
+          <div><b>{released.version}</b><span>{released.text}</span></div>
+        </div>
+        {
+          planned.map(({ version, text }) => (
+            <div class="roadmap-item">
+              <span class="roadmap-dot" />
+              <div><b>{version}</b><span>{text}</span></div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="support-card">
+      <Image src={livingData} alt="Living Data" width={190} densities={[1, 2]} />
+      <div class="overline">{t.services.overline}</div>
+      <h3>{t.services.heading}</h3>
+      <p>{t.services.text}</p>
+      <div class="funding">
+        <strong>{t.services.fundingTitle}</strong>
+        <p>{t.services.funding}</p>
+      </div>
+      <a class="button light" href="https://livingdata.co/#contact">{t.services.link}</a>
+      <p class="support-note">{t.services.note}</p>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#copyCode')!
+  const label = button.textContent
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.querySelector('#installCode')!.textContent!)
+      button.textContent = button.dataset.copied!
+      setTimeout(() => (button.textContent = label), 1500)
+    } catch {
+      button.textContent = button.dataset.failed!
+    }
+  })
+</script>

@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/addok/addok.git",
+  "stable": "1.4",
+  "versions": {
+    "1.4": "main"
+  }
+}
