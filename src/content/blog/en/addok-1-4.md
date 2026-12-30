@@ -99,7 +99,7 @@ Then your data must be indexed again: `addok reset`, followed by your usual impo
 
 The scores change. If your application leaves out the results below some score, check this value. The [upgrade guide](/docs/upgrading-1.4/) lists everything to check.
 
-You can try 1.4 on the [home page](/).
+You can try 1.4 in the [demo](/demo/).
 
 ## Thanks
 

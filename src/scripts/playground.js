@@ -29,6 +29,7 @@ const json = $('.demo-json')
 const link = $('.demo-request a')
 const time = $('.demo-time')
 const jsonButton = $('.demo-request button')
+// Not on the page of the demo, which already has the whole screen.
 const expandButton = $('.demo-expand')
 const dialog = document.querySelector('.demo-dialog')
 const caption = $('.map-caption span')
@@ -303,12 +304,12 @@ async function createMap() {
     style: await getStyle(),
     bounds: FRANCE,
     attributionControl: { compact: true },
-    cooperativeGestures: true,
+    // Nothing to scroll around the map when it has the whole screen: the wheel zooms.
+    cooperativeGestures: Boolean(dialog && !dialog.open),
     dragRotate: false,
     pitchWithRotate: false,
     locale: texts.map
   })
-  if (dialog.open) map.cooperativeGestures.disable()
   map.touchZoomRotate.disableRotation()
   map.addControl(new maplibre.NavigationControl({ showCompass: false }), 'top-right')
   map.on('click', event => {
@@ -336,7 +337,6 @@ function expand() {
   dialog.showModal()
   dialog.addEventListener('close', () => reduce(gap), { once: true })
   expandButton.textContent = texts.reduce
-  // Nothing to scroll around the map there: the wheel zooms.
   map?.cooperativeGestures.disable()
   map?.resize()
   input.focus()
@@ -375,7 +375,7 @@ wholeAreaButton.addEventListener('click', () => {
   showPlace()
   search()
 })
-expandButton.addEventListener('click', () => (dialog.open ? dialog.close() : expand()))
+expandButton?.addEventListener('click', () => (dialog.open ? dialog.close() : expand()))
 jsonButton.addEventListener('click', () => showJson(json.hidden))
 root.querySelectorAll('[data-example]').forEach(button =>
   button.addEventListener('click', () => play(JSON.parse(button.dataset.example)))

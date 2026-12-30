@@ -1,0 +1,21 @@
+---
+import type { Strings } from '../i18n/en'
+import Layout from '../layouts/Layout.astro'
+import Playground from './Playground.astro'
+
+interface Props {
+  t: Strings
+}
+
+const { t } = Astro.props
+---
+
+<Layout t={t} title={t.demo.title} description={t.demo.description} translation={`${t.otherLanguage.base}demo/`} full>
+  <div class="demo-page demo-full"><Playground t={t.playground} full /></div>
+</Layout>
+
+<style>
+  .demo-page {
+    height: 100%;
+  }
+</style>

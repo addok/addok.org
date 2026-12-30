@@ -25,7 +25,18 @@
   color: var(--lime);
   font-weight: 650;
 }
+.full {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 520px;
+}
+.full main {
+  flex: 1;
+  min-height: 0;
+}
 .site-header {
+  position: relative;
   border-bottom: 1px solid var(--border);
   background: #fff;
 }
@@ -175,7 +186,7 @@ nav a:hover,
     position: absolute;
     left: 0;
     right: 0;
-    top: 104px;
+    top: 100%;
     z-index: 5;
     background: white;
     padding: 20px;

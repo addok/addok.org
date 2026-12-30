@@ -13,6 +13,7 @@ const en = {
     home: 'Addok home',
     openMenu: 'Open menu',
     mainNavigation: 'Main navigation',
+    demo: 'Demo',
     blog: 'Blog',
     support: 'Support',
     docs: 'Documentation'
@@ -34,6 +35,10 @@ const en = {
     install: 'Install Addok',
     documentation: 'Read the documentation',
     meta: ['<b>Self-hosted</b> by design', '<b>Extensible</b> with plugins']
+  },
+  demo: {
+    title: 'Demo — Addok',
+    description: 'Try Addok on all the addresses in France: searches with typos, around a point, and reverse geocoding.'
   },
   playground: {
     title: 'Try Addok',

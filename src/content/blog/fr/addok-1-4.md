@@ -99,7 +99,7 @@ Il faut ensuite réindexer vos données : `addok reset`, puis votre import habi
 
 Les scores changent. Si votre application écarte les résultats sous un certain score, vérifiez ce seuil. Le [guide de migration](/fr/docs/upgrading-1.4/) donne tout ce qu’il faut contrôler.
 
-Vous pouvez essayer la 1.4 sur la [page d’accueil](/fr/).
+Vous pouvez essayer la 1.4 dans la [démo](/fr/demo/).
 
 ## Merci
 

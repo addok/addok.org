@@ -38,7 +38,8 @@ Its texts are in `src/i18n/en.ts` and `src/i18n/fr.ts`, with those of the legal 
 
 ### The playground
 
-It is in `src/components/Playground.astro` and `src/scripts/playground.js`. It calls a real addok from the
+It is on the home page and, with the whole screen, at `/demo/`. Its code is in
+`src/components/Playground.astro` and `src/scripts/playground.js`. It calls a real addok from the
 browser, at the address given by `PUBLIC_DEMO_URL`, in `.env` or in the environment of the build. This addok:
 
 - has the addresses of the whole of France;

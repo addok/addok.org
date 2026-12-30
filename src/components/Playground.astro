@@ -6,9 +6,12 @@ import '../styles/playground.css'
 
 interface Props {
   t: Strings['playground']
+  /** On its own page: it already has the whole screen. */
+  full?: boolean
 }
 
-const { t } = Astro.props
+const { t, full = false } = Astro.props
+const Title = full ? 'h1' : 'div'
 const title = `${t.title} ${stable}`
 const api = import.meta.env.PUBLIC_DEMO_URL
 if (!api) throw new Error('Set PUBLIC_DEMO_URL, the address of the addok of the playground: see .env.example')
@@ -16,9 +19,9 @@ if (!api) throw new Error('Set PUBLIC_DEMO_URL, the address of the addok of the 
 
 <div class="demo" id="playground" data-api={api} data-texts={JSON.stringify(t.messages)}>
   <div class="demo-header">
-    <div class="demo-title"><span class="status-dot"></span> {title}</div>
+    <Title class="demo-title"><span class="status-dot"></span> {title}</Title>
     <a class="demo-mode" href="https://www.data.gouv.fr/datasets/base-adresse-nationale" target="_blank" rel="noopener">{t.data}</a>
-    <button type="button" class="demo-expand">{t.messages.expand}</button>
+    {!full && <button type="button" class="demo-expand">{t.messages.expand}</button>}
   </div>
   <div class="demo-body">
     <form class="search-wrap" role="search">
@@ -30,6 +33,7 @@ if (!api) throw new Error('Set PUBLIC_DEMO_URL, the address of the addok of the 
         autocomplete="off"
         spellcheck="false"
         maxlength="200"
+        autofocus={full}
       />
     </form>
     <div class="map">
@@ -56,7 +60,7 @@ if (!api) throw new Error('Set PUBLIC_DEMO_URL, the address of the addok of the 
   </div>
 </div>
 
-<dialog class="demo-dialog" aria-label={title}></dialog>
+{!full && <dialog class="demo-dialog demo-full" aria-label={title}></dialog>}
 
 <script>
   import '../scripts/playground.js'

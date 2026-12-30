@@ -16,6 +16,8 @@
 }
 .demo-title {
   white-space: nowrap;
+  letter-spacing: normal;
+  line-height: inherit;
   font-size: 14px;
   font-weight: 650;
   display: flex;
@@ -276,7 +278,7 @@
 body:has(.demo-dialog[open]) {
   overflow: hidden;
 }
-.demo-dialog .demo {
+.demo-full .demo {
   display: flex;
   flex-direction: column;
   max-width: none;
@@ -284,42 +286,42 @@ body:has(.demo-dialog[open]) {
   border: 0;
   border-radius: 0;
 }
-.demo-dialog .demo-body {
+.demo-full .demo-body {
   flex: 1;
   min-height: 0;
   display: grid;
   grid-template: 'search map' auto 'panel map' 1fr 'request map' auto / minmax(340px, 440px) minmax(0, 1fr);
   gap: 10px 15px;
 }
-.demo-dialog .search-wrap {
+.demo-full .search-wrap {
   grid-area: search;
 }
-.demo-dialog .map {
+.demo-full .map {
   grid-area: map;
   height: auto;
   margin: 0;
 }
-.demo-dialog .demo-panel {
+.demo-full .demo-panel {
   grid-area: panel;
   height: auto;
   margin: 0;
 }
-.demo-dialog .demo-request {
+.demo-full .demo-request {
   grid-area: request;
   padding-top: 0;
 }
-.demo-dialog .demo-results button {
+.demo-full .demo-results button {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 1px 10px;
 }
-.demo-dialog .demo-results span {
+.demo-full .demo-results span {
   grid-row: 2;
   text-align: left;
 }
 
 @media (max-width: 800px) {
-  .demo-dialog .demo-body {
+  .demo-full .demo-body {
     grid-template: 'search' auto 'map' 1fr 'panel' minmax(150px, 38%) 'request' auto / minmax(0, 1fr);
   }
   .demo {

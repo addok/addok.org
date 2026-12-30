@@ -15,6 +15,7 @@ const fr: Strings = {
     home: 'Accueil d’Addok',
     openMenu: 'Ouvrir le menu',
     mainNavigation: 'Navigation principale',
+    demo: 'Démo',
     blog: 'Blog',
     support: 'Support',
     docs: 'Documentation'
@@ -36,6 +37,10 @@ const fr: Strings = {
     install: 'Installer Addok',
     documentation: 'Lire la documentation',
     meta: ['<b>Hébergé</b> chez vous', '<b>Extensible</b> par des plugins']
+  },
+  demo: {
+    title: 'Démo — Addok',
+    description: 'Essayez Addok sur toutes les adresses de France : recherche avec des fautes de frappe, autour d’un point, et géocodage inverse.'
   },
   playground: {
     title: 'Essayer Addok',

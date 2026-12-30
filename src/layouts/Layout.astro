@@ -11,9 +11,11 @@ interface Props {
   description: string
   /** The same page in the other language, when there is one. */
   translation?: string
+  /** Only the menu around the page, which takes the rest of the screen. */
+  full?: boolean
 }
 
-const { t, title, description, translation } = Astro.props
+const { t, title, description, translation, full = false } = Astro.props
 const { otherLanguage } = t
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const alternates = translation ? [
@@ -46,18 +48,21 @@ const hasPosts = (await getPosts(t.lang)).length > 0
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
   </head>
-  <body>
-    <div class="announcement">
-      <div class="shell announce-inner">
-        <span><span class="release-label">{t.header.newRelease}</span>{' '}{t.header.announcement}</span>
-        <a href={`${t.base}#release`}>{t.header.announcementLink}</a>
+  <body class:list={{ full }}>
+    {!full && (
+      <div class="announcement">
+        <div class="shell announce-inner">
+          <span><span class="release-label">{t.header.newRelease}</span>{' '}{t.header.announcement}</span>
+          <a href={`${t.base}#release`}>{t.header.announcementLink}</a>
+        </div>
       </div>
-    </div>
+    )}
     <header class="site-header">
       <div class="shell nav-inner">
         <Brand href={t.base} label={t.header.home} />
         <button id="menuToggle" aria-expanded="false" aria-label={t.header.openMenu} class="menu-toggle">☰</button>
         <nav id="nav" aria-label={t.header.mainNavigation}>
+          <a href={`${t.base}demo/`}>{t.header.demo}</a>
           <a href={`${t.base}docs/`}>{t.header.docs}</a>
           {hasPosts && <a href={`${t.base}blog/`}>{t.header.blog}</a>}
           <a href={`${t.base}#support`}>{t.header.support}</a>
@@ -72,25 +77,27 @@ const hasPosts = (await getPosts(t.lang)).length > 0
       </div>
     </header>
     <main><slot /></main>
-    <footer>
-      <div class="shell footer-main">
-        <div>
-          <Brand href={t.base} label={t.header.home} class="footer-brand" />
-          <p>{t.footer.tagline}</p>
+    {!full && (
+      <footer>
+        <div class="shell footer-main">
+          <div>
+            <Brand href={t.base} label={t.header.home} class="footer-brand" />
+            <p>{t.footer.tagline}</p>
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/addok/addok">GitHub</a>
+            <a href={`${t.base}docs/`}>{t.footer.documentation}</a>
+            <a href="https://forum.geocommuns.fr/c/adresses/addok-le-geocodeur/17">{t.footer.community}</a>
+            <a href="https://github.com/addok/addok/blob/main/LICENSE">{t.footer.license}</a>
+            <a href={`${t.base}legal/`}>{t.footer.legal}</a>
+          </div>
         </div>
-        <div class="footer-links">
-          <a href="https://github.com/addok/addok">GitHub</a>
-          <a href={`${t.base}docs/`}>{t.footer.documentation}</a>
-          <a href="https://forum.geocommuns.fr/c/adresses/addok-le-geocodeur/17">{t.footer.community}</a>
-          <a href="https://github.com/addok/addok/blob/main/LICENSE">{t.footer.license}</a>
-          <a href={`${t.base}legal/`}>{t.footer.legal}</a>
+        <div class="shell footer-bottom">
+          <span>{t.footer.contributors}</span>
+          <span>{t.footer.builtBy} {t.footer.publisher} <a href="https://livingdata.co/">Living Data</a>.</span>
         </div>
-      </div>
-      <div class="shell footer-bottom">
-        <span>{t.footer.contributors}</span>
-        <span>{t.footer.builtBy} {t.footer.publisher} <a href="https://livingdata.co/">Living Data</a>.</span>
-      </div>
-    </footer>
+      </footer>
+    )}
     <script>
       const toggle = document.querySelector('#menuToggle')!
       const nav = document.querySelector('#nav')!
