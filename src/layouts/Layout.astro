@@ -1,5 +1,4 @@
 ---
-import { stable } from '../../versions.json'
 import { getPosts } from '../blog'
 import Brand from '../components/Brand.astro'
 import type { Strings } from '../i18n/en'
@@ -59,12 +58,9 @@ const hasPosts = (await getPosts(t.lang)).length > 0
         <Brand href={t.base} label={t.header.home} />
         <button id="menuToggle" aria-expanded="false" aria-label={t.header.openMenu} class="menu-toggle">☰</button>
         <nav id="nav" aria-label={t.header.mainNavigation}>
-          <a href={`${t.base}#engine`}>{t.header.engine}</a>
-          <a href={`${t.base}#release`}>{t.header.release}</a>
-          <a href={`${t.base}#benchmarks`}>{t.header.benchmarks}</a>
+          <a href={`${t.base}docs/`}>{t.header.docs}</a>
           {hasPosts && <a href={`${t.base}blog/`}>{t.header.blog}</a>}
           <a href={`${t.base}#support`}>{t.header.support}</a>
-          <a href={`${t.base}docs/`}>{t.header.docs}</a>
           <a class="lang-link" href={translation ?? otherLanguage.base} hreflang={otherLanguage.lang} title={otherLanguage.title}>
             {otherLanguage.label}
           </a>
@@ -92,7 +88,6 @@ const hasPosts = (await getPosts(t.lang)).length > 0
       </div>
       <div class="shell footer-bottom">
         <span>{t.footer.contributors}</span>
-        <span>Addok {stable}</span>
         <span>{t.footer.builtBy} {t.footer.publisher} <a href="https://livingdata.co/">Living Data</a>.</span>
       </div>
     </footer>

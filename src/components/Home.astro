@@ -140,36 +140,6 @@ const users = [
     </div>
   </section>
 
-  <section class="section shell benchmark" id="benchmarks">
-    <div>
-      <div class="overline">{t.benchmarks.overline}</div>
-      <h2>{t.benchmarks.heading}</h2>
-      <p class="lead">{t.benchmarks.text}</p>
-      <a class="button secondary" href={`${docs}benchmarks/`}>{t.benchmarks.link}</a>
-    </div>
-    <div class="bench-panel">
-      <div class="panel-top">
-        <span class="file-icon">▤</span>
-        <strong>{t.benchmarks.toolkit}</strong>
-        <span class="tag">{t.benchmarks.reproducible}</span>
-      </div>
-      <div class="bench-code">
-        <span class="code-muted">{t.benchmarks.compare}</span><br />
-        <span class="terminal-prompt">$</span>{' '}python benchmarks/bench.py ban report ref my-branch
-      </div>
-      <div class="bench-metrics">
-        {
-          t.benchmarks.metrics.map(({ title, text }) => (
-            <div>
-              <strong>{title}</strong>
-              <p>{text}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
   <section class="quickstart section" id="start">
     <div class="shell start-grid">
       <div>

@@ -13,12 +13,9 @@ const en = {
     home: 'Addok home',
     openMenu: 'Open menu',
     mainNavigation: 'Main navigation',
-    engine: 'Engine',
-    release: "What's new",
-    benchmarks: 'Benchmarks',
     blog: 'Blog',
     support: 'Support',
-    docs: 'Docs'
+    docs: 'Documentation'
   },
   footer: {
     tagline: 'The open-source address search engine.',
@@ -120,21 +117,6 @@ const en = {
     },
     article: 'Read the article on 1.4',
     changelog: 'Read the changelog'
-  },
-  benchmarks: {
-    overline: 'Performance & quality',
-    heading: 'Measure quality and speed',
-    text: 'Good geocoding is more than raw throughput. The new benchmark suite evaluates quality and response times on the addresses of the French Base Adresse Nationale.',
-    link: 'Explore the benchmark suite',
-    toolkit: 'Benchmark toolkit',
-    reproducible: 'Reproducible',
-    compare: '# Compare two versions',
-    metrics: [
-      { title: 'Result relevance', text: 'Top result, rank and missing matches' },
-      { title: 'Response times', text: 'Latency and slow-query investigation' },
-      { title: 'Autocomplete quality', text: 'Find the right answer while typing' },
-      { title: 'Load testing', text: 'Compare across worker counts' }
-    ]
   },
   start: {
     overline: 'Get started',

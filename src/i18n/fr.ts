@@ -15,12 +15,9 @@ const fr: Strings = {
     home: 'Accueil d’Addok',
     openMenu: 'Ouvrir le menu',
     mainNavigation: 'Navigation principale',
-    engine: 'Moteur',
-    release: 'Nouveautés',
-    benchmarks: 'Benchmarks',
     blog: 'Blog',
     support: 'Support',
-    docs: 'Docs'
+    docs: 'Documentation'
   },
   footer: {
     tagline: 'Le moteur de recherche d’adresses open source.',
@@ -122,21 +119,6 @@ const fr: Strings = {
     },
     article: 'Lire l’article sur la 1.4',
     changelog: 'Lire le changelog'
-  },
-  benchmarks: {
-    overline: 'Performance et qualité',
-    heading: 'Mesurer la qualité et la vitesse',
-    text: 'Un bon géocodage ne se résume pas au débit. Le nouveau benchmark évalue la qualité et les temps de réponse sur les adresses de la Base Adresse Nationale.',
-    link: 'Découvrir le benchmark',
-    toolkit: 'Benchmark',
-    reproducible: 'Reproductible',
-    compare: '# Comparer deux versions',
-    metrics: [
-      { title: 'Pertinence des résultats', text: 'Premier résultat, rang et adresses manquées' },
-      { title: 'Temps de réponse', text: 'Latence et recherches lentes' },
-      { title: 'Qualité de l’autocomplétion', text: 'Trouver la bonne réponse pendant la frappe' },
-      { title: 'Tests de charge', text: 'Comparer selon le nombre de processus' }
-    ]
   },
   start: {
     overline: 'Commencer',
