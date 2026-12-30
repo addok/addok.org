@@ -57,3 +57,9 @@ same file name. `title`, `description` and `date` are required, `author` is not.
 article is only shown by `npm run dev`.
 
 The blog, and its link in the menu, appear with the first published article.
+
+## Publishing
+
+`.github/workflows/publish.yml` builds the site and publishes it on GitHub Pages, at each push on `main`.
+The documentation is taken from the repository of addok at that moment: after a change there, run the
+workflow by hand, from the Actions tab.
