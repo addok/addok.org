@@ -120,6 +120,7 @@ const fr: Strings = {
       text: 'TLS et authentification avec Redis, healthcheck plus fiable, résultats identiques d’un processus à l’autre et environnement Python à jour.',
       tags: ['TLS', '/health', 'Python 3.10+']
     },
+    article: 'Lire l’article sur la 1.4',
     changelog: 'Lire le changelog'
   },
   benchmarks: {

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="361" viewBox="0 0 560 316" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<text x="0" y="20" font-size="17" fill="#172e28" font-weight="700" text-anchor="start">Bonne réponse en premier résultat</text>
+<rect x="0" y="37" width="12" height="12" rx="3" fill="#8a968f"/>
+<text x="19" y="48" font-size="15" fill="#3a4f46" font-weight="400" text-anchor="start">1.3.2</text>
+<rect x="76" y="37" width="12" height="12" rx="3" fill="#1c7a50"/>
+<text x="95" y="48" font-size="15" fill="#3a4f46" font-weight="400" text-anchor="start">1.4</text>
+<text x="0" y="82" font-size="16" fill="#172e28" font-weight="400" text-anchor="start">Nom fait de mots très fréquents, sans la ville</text>
+<path d="M0 92h90.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4H0z" fill="#8a968f"/>
+<text x="103" y="108" font-size="16" fill="#172e28" font-weight="400" text-anchor="start">20 %</text>
+<path d="M0 114h348.5a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4H0z" fill="#1c7a50"/>
+<text x="362" y="130" font-size="16" fill="#172e28" font-weight="700" text-anchor="start">75 %</text>
+<text x="0" y="168" font-size="16" fill="#172e28" font-weight="400" text-anchor="start">Nom avec une faute, sans la ville</text>
+<path d="M0 178h33.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4H0z" fill="#8a968f"/>
+<text x="47" y="194" font-size="16" fill="#172e28" font-weight="400" text-anchor="start">8 %</text>
+<path d="M0 200h306.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4H0z" fill="#1c7a50"/>
+<text x="319" y="216" font-size="16" fill="#172e28" font-weight="700" text-anchor="start">66 %</text>
+<text x="0" y="254" font-size="16" fill="#172e28" font-weight="400" text-anchor="start">Nom avec une faute, autour d’une position</text>
+<path d="M0 264h38.3a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4H0z" fill="#8a968f"/>
+<text x="51" y="280" font-size="16" fill="#172e28" font-weight="400" text-anchor="start">9 %</text>
+<path d="M0 286h419.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4H0z" fill="#1c7a50"/>
+<text x="432" y="302" font-size="16" fill="#172e28" font-weight="700" text-anchor="start">90 %</text>
+</svg>

@@ -51,5 +51,8 @@ The map is made with [MapLibre](https://maplibre.org) and the tiles of
 
 ## The blog
 
-An article is a Markdown file in `src/content/blog/en/` or `src/content/blog/fr/`. See `example.md`
-in each folder. The blog, and its link in the menu, appear with the first published article.
+An article is a Markdown file in `src/content/blog/en/` or `src/content/blog/fr/`. Its translation has the
+same file name. `title`, `description` and `date` are required, `author` is not. With `draft: true`, the
+article is only shown by `npm run dev`.
+
+The blog, and its link in the menu, appear with the first published article.

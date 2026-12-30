@@ -385,6 +385,8 @@
 }
 .release-bottom {
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 24px;
 }
 .light {
@@ -393,6 +395,13 @@
 }
 .light:hover {
   background: #defaa8;
+}
+.outline {
+  border-color: #5f8473;
+  color: white;
+}
+.outline:hover {
+  border-color: white;
 }
 .benchmark {
   display: grid;

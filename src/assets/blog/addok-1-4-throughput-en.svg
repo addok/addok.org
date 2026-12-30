@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="263" viewBox="0 0 560 230" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<text x="0" y="20" font-size="17" fill="#172e28" font-weight="700" text-anchor="start">Searches per minute</text>
+<rect x="0" y="37" width="12" height="12" rx="3" fill="#8a968f"/>
+<text x="19" y="48" font-size="15" fill="#3a4f46" font-weight="400" text-anchor="start">1.3.2</text>
+<rect x="76" y="37" width="12" height="12" rx="3" fill="#1c7a50"/>
+<text x="95" y="48" font-size="15" fill="#3a4f46" font-weight="400" text-anchor="start">1.4</text>
+<text x="0" y="82" font-size="16" fill="#172e28" font-weight="400" text-anchor="start">1 process</text>
+<path d="M0 92h77.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4H0z" fill="#8a968f"/>
+<text x="90" y="108" font-size="16" fill="#172e28" font-weight="400" text-anchor="start">5,600</text>
+<path d="M0 114h116.4a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4H0z" fill="#1c7a50"/>
+<text x="129" y="130" font-size="16" fill="#172e28" font-weight="700" text-anchor="start">8,300</text>
+<text x="0" y="168" font-size="16" fill="#172e28" font-weight="400" text-anchor="start">8 processes</text>
+<path d="M0 178h247.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4H0z" fill="#8a968f"/>
+<text x="260" y="194" font-size="16" fill="#172e28" font-weight="400" text-anchor="start">17,300</text>
+<path d="M0 200h466.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4H0z" fill="#1c7a50"/>
+<text x="479" y="216" font-size="16" fill="#172e28" font-weight="700" text-anchor="start">32,400</text>
+</svg>

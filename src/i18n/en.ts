@@ -118,6 +118,7 @@ const en = {
       text: 'Redis TLS and authentication, stronger health checks, deterministic results across processes and an updated Python stack.',
       tags: ['TLS', '/health', 'Python 3.10+']
     },
+    article: 'Read the article on 1.4',
     changelog: 'Read the changelog'
   },
   benchmarks: {
