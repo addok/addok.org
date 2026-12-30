@@ -147,7 +147,7 @@ async function call(path, params) {
     const content = await response.json()
     if (controller.signal.aborted) return
     link.href = url
-    link.textContent = `GET ${decodeURIComponent(url.pathname + url.search.replaceAll('+', ' '))}`
+    link.textContent = `GET ${decodeURIComponent(url.pathname + url.search)}`
     time.textContent = `${Math.round(performance.now() - start)} ms`
     json.textContent = JSON.stringify(content, null, 2)
     jsonButton.hidden = false
